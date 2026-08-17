@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.25rem;
+
+  /* Creme / off-white base */
+  --background: oklch(0.968 0.012 92);
+  --foreground: oklch(0.27 0.02 60);
+
+  --card: oklch(0.985 0.008 92);
+  --card-foreground: oklch(0.27 0.02 60);
+
+  --popover: oklch(0.985 0.008 92);
+  --popover-foreground: oklch(0.27 0.02 60);
+
+  /* Verde floresta */
+  --primary: oklch(0.38 0.055 150);
+  --primary-foreground: oklch(0.97 0.015 95);
+
+  /* Bege */
+  --secondary: oklch(0.915 0.02 88);
+  --secondary-foreground: oklch(0.3 0.025 65);
+
+  --muted: oklch(0.925 0.016 88);
+  --muted-foreground: oklch(0.48 0.02 65);
+
+  /* Dourado envelhecido */
+  --accent: oklch(0.72 0.09 78);
+  --accent-foreground: oklch(0.27 0.03 60);
+
+  --destructive: oklch(0.53 0.19 27);
+
+  --border: oklch(0.86 0.02 85);
+  --input: oklch(0.86 0.02 85);
+  --ring: oklch(0.38 0.055 150);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Subtle noise/paper texture overlay helper */
+  .bg-grain {
+    background-image: radial-gradient(oklch(0.27 0.02 60 / 0.04) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+}
+
+/* Hero entrance */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.hero-in {
+  opacity: 0;
+  animation: hero-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.slow-zoom {
+  animation: slow-zoom 12s ease-out forwards;
+}
+
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+.bob {
+  animation: bob 2s ease-in-out infinite;
+}
+
+[data-reduce-motion='true'] .hero-in,
+[data-reduce-motion='true'] .slow-zoom,
+[data-reduce-motion='true'] .bob {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .slow-zoom,
+  .bob {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Scroll reveal animation */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Manual "reduzir animações" preference */
+[data-reduce-motion='true'] .reveal,
+[data-reduce-motion='true'] .reveal.is-visible {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+[data-reduce-motion='true'] * {
+  scroll-behavior: auto !important;
+  transition-duration: 0.001ms !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
